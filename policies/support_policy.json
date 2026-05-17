@@ -1,0 +1,71 @@
+{
+  "policy_id": "support_agent_v1",
+  "version": "1.0.0",
+  "description": "Least-privilege view for AI-powered customer support tools. Denies all PII and internal strategy notes. Allows only ticket metadata and computed derivations.",
+  "deny_fields": [
+    "name",
+    "email",
+    "phone",
+    "address",
+    "ssn_last4",
+    "payment_method",
+    "internal_notes"
+  ],
+  "allow_fields": [
+    "customer_id",
+    "account_tier"
+  ],
+  "allow_nested": {
+    "support_tickets": {
+      "allow": [
+        "id",
+        "subject",
+        "status",
+        "priority",
+        "created",
+        "updated",
+        "category",
+        "resolution_type"
+      ],
+      "deny": [
+        "messages"
+      ]
+    }
+  },
+  "derivations": {
+    "open_ticket_count": {
+      "type": "count",
+      "source": "support_tickets",
+      "filter": {
+        "status": "open"
+      },
+      "description": "Number of currently open support tickets"
+    },
+    "latest_ticket": {
+      "type": "most_recent",
+      "source": "support_tickets",
+      "sort_by": "created",
+      "description": "Most recently created ticket (metadata only)"
+    },
+    "last_resolution": {
+      "type": "most_recent",
+      "source": "support_tickets",
+      "filter": {
+        "status": "resolved"
+      },
+      "sort_by": "updated",
+      "description": "Most recently resolved ticket with resolution type"
+    },
+    "ticket_categories": {
+      "type": "distinct",
+      "source": "support_tickets",
+      "field": "category",
+      "description": "Unique set of ticket categories across all tickets"
+    }
+  },
+  "constraints": {
+    "max_tickets_returned": 10,
+    "strip_message_bodies": true,
+    "require_structured_output": true
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "customer_id": "CUST-88214",
+  "name": "Maria Chen",
+  "email": "maria.chen@example.com",
+  "phone": "+1-503-555-0182",
+  "address": {
+    "street": "2847 NW Thurman St",
+    "city": "Portland",
+    "state": "OR",
+    "zip": "97210"
+  },
+  "ssn_last4": "7291",
+  "account_tier": "premium",
+  "payment_method": {
+    "type": "credit_card",
+    "last4": "4429",
+    "exp": "09/2028"
+  },
+  "support_tickets": [
+    {
+      "id": "TKT-40921",
+      "subject": "Billing discrepancy on invoice #8812",
+      "status": "open",
+      "priority": "high",
+      "created": "2026-04-18T09:32:00Z",
+      "updated": "2026-04-28T16:45:00Z",
+      "category": "billing",
+      "messages": [
+        {
+          "from": "customer",
+          "timestamp": "2026-04-18T09:32:00Z",
+          "body": "I was charged $249.99 twice on my last invoice. Please fix this ASAP."
+        },
+        {
+          "from": "agent",
+          "timestamp": "2026-04-18T10:15:00Z",
+          "body": "Hi Maria, I see the duplicate charge. Escalating to billing team now."
+        }
+      ],
+      "resolution_type": null
+    },
+    {
+      "id": "TKT-40887",
+      "subject": "Cannot access premium features after upgrade",
+      "status": "open",
+      "priority": "medium",
+      "created": "2026-04-10T14:20:00Z",
+      "updated": "2026-04-12T09:00:00Z",
+      "category": "access",
+      "messages": [
+        {
+          "from": "customer",
+          "timestamp": "2026-04-10T14:20:00Z",
+          "body": "I upgraded to premium yesterday but still can't see the analytics dashboard."
+        }
+      ],
+      "resolution_type": null
+    },
+    {
+      "id": "TKT-40814",
+      "subject": "Refund request for March overcharge",
+      "status": "resolved",
+      "priority": "high",
+      "created": "2026-03-28T11:05:00Z",
+      "updated": "2026-04-02T14:20:00Z",
+      "category": "billing",
+      "messages": [
+        {
+          "from": "customer",
+          "timestamp": "2026-03-28T11:05:00Z",
+          "body": "I was overcharged $50 on my March invoice."
+        },
+        {
+          "from": "agent",
+          "timestamp": "2026-03-28T11:30:00Z",
+          "body": "Confirmed. Refund of $50 has been processed. Should appear in 3-5 business days."
+        }
+      ],
+      "resolution_type": "refund_processed"
+    }
+  ],
+  "internal_notes": "High-value account ($12K ARR). Escalate to retention team if churn risk detected. Customer has threatened to switch to CompetitorX twice in Q1. VP of Sales is tracking this account."
+}

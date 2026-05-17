@@ -1,0 +1,9 @@
+# Data Capsule — Requirements
+# 
+# Core: stdlib only (json, logging, datetime, pathlib, abc)
+# No external dependencies required for v0.1
+#
+# Future (uncomment when needed):
+# openai>=1.0.0        # For LLMTransformer (v0.2)
+# pydantic>=2.0.0      # For output schema validation (v0.2)
+# cryptography>=41.0   # For attestation signatures (v0.5)
